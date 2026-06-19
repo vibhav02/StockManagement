@@ -1,0 +1,128 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <h1 class="mb-4 fw-bold">
+        📊 Stock Dashboard
+    </h1>
+
+    <!-- TOP CARDS -->
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Products</h5>
+                    <h1>@ViewBag.TotalProducts</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Quantity</h5>
+                    <h1>@ViewBag.TotalQuantity</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-danger text-white shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Stock Value</h5>
+                    <h2>₹ @ViewBag.TotalValue</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHARTS (EQUAL SIZE) -->
+    <div class="row">
+
+        <!-- BAR CHART -->
+        <div class="col-md-6 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body">
+                    <h5>📈 Inventory Statistics</h5>
+
+                    <div style="height:320px;">
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- PIE CHART -->
+        <div class="col-md-6 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body">
+                    <h5>🥧 Product Categories</h5>
+
+                    <div style="height:320px;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // BAR CHART
+    new Chart(document.getElementById('inventoryChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Products', 'Quantity'],
+            datasets: [{
+                label: 'Inventory',
+                data: [
+                    @ViewBag.TotalProducts,
+                    @ViewBag.TotalQuantity
+                ],
+                backgroundColor: ['#0d6efd', '#198754']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // PIE CHART
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'pie',
+        data: {
+            labels: [
+                @Html.Raw(ViewBag.Categories)
+            ],
+            datasets: [{
+                data: [
+                    @Html.Raw(ViewBag.CategoryCounts)
+                ],
+                backgroundColor: [
+                    '#0d6efd',
+                    '#198754',
+                    '#dc3545',
+                    '#ffc107',
+                    '#6f42c1',
+                    '#20c997',
+                    '#fd7e14'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>

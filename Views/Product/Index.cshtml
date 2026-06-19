@@ -1,0 +1,132 @@
+@model List<StockManagement.Models.Product>
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">📦 Product Management</h1>
+
+    <!-- SEARCH -->
+    <form method="get" class="mb-4">
+
+        <div class="input-group">
+
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search Product..."
+                   value="@ViewBag.Search" />
+
+            <button class="btn btn-primary"
+                    type="submit">
+                🔍 Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Products</h5>
+                    <h1>@ViewBag.TotalProducts</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Quantity</h5>
+                    <h1>@ViewBag.TotalQuantity</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-danger text-white shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Stock Value</h5>
+                    <h1>₹ @ViewBag.TotalValue</h1>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRODUCT TABLE -->
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <table class="table table-hover table-bordered">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.Id</td>
+                            <td>@item.Name</td>
+                            <td>@item.Category</td>
+                            <td>@item.Quantity</td>
+                            <td>₹ @item.Price</td>
+
+                            <td>
+
+                                @if (item.Quantity < 10)
+                                {
+                                    <span class="badge bg-danger">
+                                        Low Stock
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        In Stock
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <a class="btn btn-warning btn-sm"
+                                   href="/Product/Edit/@item.Id">
+                                    Edit
+                                </a>
+
+                                <a class="btn btn-danger btn-sm"
+                                   href="/Product/Delete/@item.Id">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

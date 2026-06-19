@@ -1,0 +1,120 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Stock Management Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-card {
+            width: 420px;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .login-header {
+            background: #4f46e5;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stock-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .login-header h2 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .login-body {
+            background: white;
+            padding: 30px;
+        }
+
+        .form-control {
+            height: 50px;
+            border-radius: 10px;
+        }
+
+        .btn-login {
+            height: 50px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card login-card">
+
+        <div class="login-header">
+            <div class="stock-icon">📦</div>
+            <h2>Stock Management</h2>
+            <p class="mb-0">Sign in to continue</p>
+        </div>
+
+        <div class="login-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <input class="form-control"
+                           type="text"
+                           name="username"
+                           placeholder="Enter Username"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control"
+                           type="password"
+                           name="password"
+                           placeholder="Enter Password"
+                           required />
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary btn-login w-100">
+                    Login
+                </button>
+
+            </form>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger mt-3 text-center">
+                    @ViewBag.Error
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</body>
+</html>

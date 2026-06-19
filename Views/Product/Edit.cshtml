@@ -1,0 +1,23 @@
+@model StockManagement.Models.Product
+
+<h1>Edit Product</h1>
+
+<form method="post">
+
+<input type="hidden" asp-for="Id" />
+
+<input asp-for="Name" placeholder="Name" />
+<br><br>
+
+<input asp-for="Category" placeholder="Category" />
+<br><br>
+
+<input asp-for="Quantity" />
+<br><br>
+
+<input asp-for="Price" />
+<br><br>
+
+<button type="submit">Update</button>
+
+</form>
